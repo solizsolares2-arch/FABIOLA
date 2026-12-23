@@ -19,7 +19,6 @@
     position: relative;
   }
 
-  /* ====== FONDO DISCOTECA NEÓN ====== */
   .disco-bg {
     position: fixed;
     inset: -50%;
@@ -38,7 +37,6 @@
     100% { transform: rotate(-8deg) scale(1.1); filter: hue-rotate(-40deg); }
   }
 
-  /* Rayos de luz */
   .rayo {
     position: fixed;
     width: 140px;
@@ -66,7 +64,6 @@
     pointer-events: none;
   }
 
-  /* ====== TARJETA FIESTERA ====== */
   .card {
     position: relative;
     z-index: 5;
@@ -163,12 +160,71 @@
     line-height: 1.8;
     color: #fff;
     text-shadow: 0 2px 8px rgba(0,0,0,.5);
-    margin: 18px 0 26px;
+    margin: 18px 0 22px;
     font-weight: 600;
   }
   .message strong {
     color: #ffe600;
     text-shadow: 0 0 12px #ffe600;
+  }
+
+  /* ====== CUPÓN ====== */
+  .cupon {
+    margin: 18px auto 22px;
+    padding: 18px 16px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #fffbe6, #ffe9a8);
+    border: 3px dashed #ff00cc;
+    box-shadow: 0 0 25px #ffe600, inset 0 0 18px rgba(255, 0, 204, .15);
+    color: #4a1560;
+    position: relative;
+    animation: cuponPulse 2s ease-in-out infinite alternate;
+  }
+  @keyframes cuponPulse {
+    from { transform: scale(1) rotate(-.5deg); }
+    to   { transform: scale(1.03) rotate(.5deg); }
+  }
+  .cupon::before, .cupon::after {
+    content: "✂️";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    opacity: .7;
+  }
+  .cupon::before { left: -10px; }
+  .cupon::after { right: -10px; }
+
+  .cupon-title {
+    font-size: 1.05rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #d6008f;
+    margin-bottom: 6px;
+  }
+  .cupon-text {
+    font-size: .98rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #3a0f4f;
+  }
+  .cupon-text em {
+    color: #d6008f;
+    font-style: normal;
+    font-weight: 900;
+  }
+  .cupon-code {
+    margin-top: 10px;
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 10px;
+    background: #120022;
+    color: #ffe600;
+    font-family: monospace;
+    font-size: .95rem;
+    letter-spacing: 2px;
+    box-shadow: 0 0 12px #ff00cc;
   }
 
   .btn {
@@ -212,7 +268,6 @@
     font-style: italic;
   }
 
-  /* Globos que suben */
   .balloon {
     position: fixed;
     bottom: -120px;
@@ -229,7 +284,6 @@
     100% { transform: translateY(-120vh) rotate(-8deg); opacity: 0; }
   }
 
-  /* Confeti */
   .confetti {
     position: fixed;
     top: -20px;
@@ -262,8 +316,18 @@
       ¡Feliz cumpleaños, mejor amiga! 🥳<br>
       Hoy se prende la fiesta por ti: música, risas y locura.<br>
       Gracias por ser <strong>la mejor amiga del mundo</strong> y estar siempre en las buenas y en las malas.<br>
-      ¡Que este año sea puro éxito, fiesta y alegría! 🎊
+      <strong>Eres lo más especial, amiga</strong> 💖
     </p>
+
+    <!-- CUPÓN -->
+    <div class="cupon">
+      <div class="cupon-title">🎟️ Cupón de Regalo</div>
+      <div class="cupon-text">
+        Válido por una <em>salida de viernes o sábado</em> 🍹<br>
+        ¡Tú eliges el plan, yo invito! 🌃✨
+      </div>
+      <div class="cupon-code">CÓDIGO: FABI-JODA-2025</div>
+    </div>
 
     <button class="btn" onclick="celebrate()">🎉 ¡Que empiece la fiesta!</button>
     <button class="btn btn-music" id="musicBtn" onclick="toggleMusic()">🎵 Música</button>
@@ -272,13 +336,12 @@
   </div>
 
 <script>
-  /* ================= MÚSICA FIESTERA "FELIZ CUMPLEAÑOS" ================= */
+  /* ================= MÚSICA FIESTERA (SINTETIZADA) ================= */
   let audioCtx = null;
   let playing = false;
   let loopTimer = null;
   const musicBtn = document.getElementById('musicBtn');
 
-  // Melodía alegre de Feliz Cumpleaños con ritmo
   const melody = [
     [392,0.3],[392,0.15],[440,0.4],[392,0.4],[523,0.4],[494,0.7],
     [392,0.3],[392,0.15],[440,0.4],[392,0.4],[587,0.4],[523,0.7],
@@ -286,16 +349,22 @@
     [698,0.3],[698,0.15],[659,0.4],[523,0.4],[587,0.4],[523,0.8]
   ];
 
-  // Ritmo de fiesta (bombo)
-  const beat = [110, 110, 110, 110, 110, 110, 110, 110];
+  function ensureAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
 
   function scheduleBeat(t) {
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(120, t);
+    osc.frequency.setValueAtTime(130, t);
     osc.frequency.exponentialRampToValueAtTime(45, t + 0.12);
-    gain.gain.setValueAtTime(0.22, t);
+    gain.gain.setValueAtTime(0.25, t);
     gain.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
     osc.connect(gain);
     gain.connect(audioCtx.destination);
@@ -304,14 +373,12 @@
   }
 
   function scheduleMelody() {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-
+    ensureAudio();
     let t = audioCtx.currentTime + 0.1;
     const startT = t;
-
-    // Bombo de fondo cada 0.45s durante la melodía
     const totalDur = melody.reduce((s, [,d]) => s + d, 0);
+
+    // Bombo de fiesta
     for (let b = 0; b < totalDur; b += 0.45) {
       scheduleBeat(startT + b);
     }
@@ -322,20 +389,19 @@
       osc.type = 'square';
       osc.frequency.value = freq;
       gain.gain.setValueAtTime(0, t);
-      gain.gain.linearRampToValueAtTime(0.13, t + 0.02);
+      gain.gain.linearRampToValueAtTime(0.15, t + 0.02);
       gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
       osc.start(t);
       osc.stop(t + dur);
 
-      // Armónico brillante
       const osc2 = audioCtx.createOscillator();
       const gain2 = audioCtx.createGain();
       osc2.type = 'triangle';
       osc2.frequency.value = freq * 2;
       gain2.gain.setValueAtTime(0, t);
-      gain2.gain.linearRampToValueAtTime(0.06, t + 0.02);
+      gain2.gain.linearRampToValueAtTime(0.07, t + 0.02);
       gain2.gain.exponentialRampToValueAtTime(0.001, t + dur);
       osc2.connect(gain2);
       gain2.connect(audioCtx.destination);
@@ -348,29 +414,42 @@
     loopTimer = setTimeout(() => { if (playing) scheduleMelody(); }, (totalDur + 0.9) * 1000);
   }
 
-  function toggleMusic() {
+  function startMusic() {
+    ensureAudio();
     if (!playing) {
       playing = true;
       musicBtn.textContent = '⏸️ Pausar música';
       scheduleMelody();
-    } else {
-      playing = false;
-      musicBtn.textContent = '🎵 Música';
-      if (loopTimer) clearTimeout(loopTimer);
-      if (audioCtx) audioCtx.suspend();
     }
   }
 
-  // Primer toque arranca la música
-  function firstTouch() {
-    if (!playing) {
-      playing = true;
-      musicBtn.textContent = '⏸️ Pausar música';
-      scheduleMelody();
-    }
-    document.removeEventListener('pointerdown', firstTouch);
+  function stopMusic() {
+    playing = false;
+    musicBtn.textContent = '🎵 Música';
+    if (loopTimer) clearTimeout(loopTimer);
+    if (audioCtx) audioCtx.suspend();
   }
-  document.addEventListener('pointerdown', firstTouch);
+
+  function toggleMusic() {
+    ensureAudio();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    if (!playing) startMusic(); else stopMusic();
+  }
+
+  // Desbloqueo por primer toque (móvil y escritorio)
+  function unlock() {
+    ensureAudio();
+    startMusic();
+    document.removeEventListener('pointerdown', unlock);
+    document.removeEventListener('touchstart', unlock);
+    document.removeEventListener('click', unlock);
+  }
+  document.addEventListener('pointerdown', unlock);
+  document.addEventListener('touchstart', unlock);
+  document.addEventListener('click', unlock);
+
+  // Y también al cargar si el navegador lo permite
+  window.addEventListener('load', () => { ensureAudio(); });
 
   /* ================= FUEGOS ARTIFICIALES ================= */
   const canvas = document.getElementById('fireworks');
@@ -466,6 +545,9 @@
 
   /* ================= CELEBRACIÓN ================= */
   function celebrate() {
+    ensureAudio();
+    startMusic();
+
     for (let i = 0; i < 6; i++) {
       setTimeout(() => {
         burst(W * (0.15 + Math.random() * 0.7), H * (0.15 + Math.random() * 0.45));
@@ -492,12 +574,6 @@
         p.style.opacity = '0';
       });
       setTimeout(() => p.remove(), 1600);
-    }
-
-    if (!playing) {
-      playing = true;
-      musicBtn.textContent = '⏸️ Pausar música';
-      scheduleMelody();
     }
   }
 </script>
