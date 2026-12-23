@@ -99,7 +99,6 @@
   }
   @keyframes subGlow { from { transform: scale(1); } to { transform: scale(1.07); } }
 
-  /* ====== FOTO ÚNICA ====== */
   .foto-wrap {
     position: relative;
     width: 190px;
@@ -148,12 +147,6 @@
   }
   .cupon-text { font-size: .98rem; font-weight: 700; line-height: 1.5; color: #3a0f4f; }
   .cupon-text em { color: #d6008f; font-style: normal; font-weight: 900; }
-  .cupon-code {
-    margin-top: 10px; display: inline-block; padding: 6px 16px;
-    border-radius: 10px; background: #120022; color: #ffe600;
-    font-family: monospace; font-size: .95rem; letter-spacing: 2px;
-    box-shadow: 0 0 12px #ff00cc;
-  }
 
   .btn {
     display: inline-block; padding: 15px 30px; border: none; border-radius: 50px;
@@ -213,7 +206,6 @@
     <h1>¡FABIOLA!</h1>
     <p class="subtitle">🔥 ¡Hoy es tu fiesta! 🎉</p>
 
-    <!-- FOTO ÚNICA: usa foto1.jpg (la que subiste al repo) -->
     <div class="foto-wrap">
       <img id="fotoFabiola" src="foto1.jpg" alt="Fabiola">
     </div>
@@ -231,7 +223,6 @@
         Válido por una <em>salida de viernes o sábado</em> 🍹<br>
         ¡Tú eliges el plan! 🌃✨
       </div>
-      <div class="cupon-code">CÓDIGO: FABI-VIP-2025</div>
     </div>
 
     <button class="btn" onclick="celebrate()">🎉 ¡Que empiece la fiesta!</button>
@@ -240,8 +231,7 @@
     <p class="signature">— ¡Con cariño, tu mejor amigo/a! 💌</p>
   </div>
 
-  <!-- MÚSICA REAL DEL REPO -->
-  <audio id="bgMusic" loop preload="auto">
+  <audio id="bgMusic" loop preload="auto" autoplay playsinline>
     <source src="musica.mp3" type="audio/mpeg">
   </audio>
 
@@ -320,15 +310,27 @@
     }
   }
 
+  /* ===== AUTOPLAY AL ABRIR EL LINK ===== */
+  // Intento 1: al cargar la página
+  window.addEventListener('load', () => {
+    startMusic();
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    startMusic();
+  });
+
+  // Intento 2: primer toque / clic / tecla (desbloquea autoplay en móviles)
   function unlock() {
     if (!playing) startMusic();
     document.removeEventListener('pointerdown', unlock);
     document.removeEventListener('touchstart', unlock);
     document.removeEventListener('click', unlock);
+    document.removeEventListener('keydown', unlock);
   }
   document.addEventListener('pointerdown', unlock);
   document.addEventListener('touchstart', unlock);
   document.addEventListener('click', unlock);
+  document.addEventListener('keydown', unlock);
 
   /* ================= FUEGOS ================= */
   const canvas = document.getElementById('fireworks');
