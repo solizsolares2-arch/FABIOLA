@@ -8,356 +8,195 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   html, body {
-    width: 100%;
-    min-height: 100%;
-    overflow-x: hidden;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    scroll-behavior: smooth;
+    width: 100%; min-height: 100%;
+    overflow-x: hidden; overflow-y: auto;
+    -webkit-overflow-scrolling: touch; scroll-behavior: smooth;
   }
 
   body {
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
+    display: flex; align-items: flex-start; justify-content: center;
     font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
-    background: #120022;
-    padding: 70px 15px 60px;
-    position: relative;
+    background: #120022; padding: 70px 15px 60px; position: relative;
   }
 
   .disco-bg {
-    position: fixed;
-    inset: -50%;
+    position: fixed; inset: -50%;
     background:
       radial-gradient(circle at 20% 30%, #ff00cc 0%, transparent 40%),
       radial-gradient(circle at 80% 20%, #00f0ff 0%, transparent 40%),
       radial-gradient(circle at 50% 80%, #ffe600 0%, transparent 45%),
       radial-gradient(circle at 90% 70%, #7b2ff7 0%, transparent 40%),
       #120022;
-    animation: discoMove 6s ease-in-out infinite alternate;
-    z-index: 0;
+    animation: discoMove 6s ease-in-out infinite alternate; z-index: 0;
   }
   @keyframes discoMove {
-    0%   { transform: rotate(0deg) scale(1); filter: hue-rotate(0deg); }
-    50%  { transform: rotate(8deg) scale(1.15); filter: hue-rotate(60deg); }
+    0% { transform: rotate(0deg) scale(1); filter: hue-rotate(0deg); }
+    50% { transform: rotate(8deg) scale(1.15); filter: hue-rotate(60deg); }
     100% { transform: rotate(-8deg) scale(1.1); filter: hue-rotate(-40deg); }
   }
 
   .rayo {
-    position: fixed;
-    width: 140px;
-    height: 200vh;
-    top: -50vh;
-    background: linear-gradient(to bottom, rgba(255,255,255,.22), transparent);
-    transform-origin: top center;
-    animation: rayoMove 4s ease-in-out infinite alternate;
-    z-index: 1;
-    pointer-events: none;
-    filter: blur(3px);
+    position: fixed; width: 140px; height: 200vh; top: -50vh;
+    transform-origin: top center; animation: rayoMove 4s ease-in-out infinite alternate;
+    z-index: 1; pointer-events: none; filter: blur(3px);
   }
   .rayo.r1 { left: 10%; background: linear-gradient(to bottom, rgba(255,0,200,.3), transparent); }
   .rayo.r2 { left: 45%; background: linear-gradient(to bottom, rgba(0,240,255,.3), transparent); animation-delay: 1s; }
   .rayo.r3 { left: 80%; background: linear-gradient(to bottom, rgba(255,230,0,.3), transparent); animation-delay: 2s; }
-  @keyframes rayoMove {
-    from { transform: rotate(-18deg); }
-    to   { transform: rotate(18deg); }
-  }
+  @keyframes rayoMove { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
 
-  #fireworks {
-    position: fixed;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-  }
+  #fireworks { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
 
   .card {
-    position: relative;
-    z-index: 5;
-    max-width: 600px;
-    width: 100%;
-    padding: 55px 25px 40px;
-    border-radius: 34px;
+    position: relative; z-index: 5; max-width: 600px; width: 100%;
+    padding: 55px 25px 40px; border-radius: 34px;
     background: linear-gradient(160deg, rgba(255,0,180,.35), rgba(123,47,247,.35), rgba(0,240,255,.3));
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
     border: 3px solid #ffe600;
-    box-shadow:
-      0 0 30px #ff00cc,
-      0 0 70px rgba(0,240,255,.55),
-      0 25px 70px rgba(0,0,0,.6);
+    box-shadow: 0 0 30px #ff00cc, 0 0 70px rgba(0,240,255,.55), 0 25px 70px rgba(0,0,0,.6);
     text-align: center;
     animation: cardIn 1s cubic-bezier(.2,.9,.3,1.3) both, neonPulse 2s ease-in-out infinite alternate;
   }
-  @keyframes cardIn {
-    from { opacity: 0; transform: scale(.7) rotate(-4deg); }
-    to   { opacity: 1; transform: scale(1) rotate(0deg); }
-  }
+  @keyframes cardIn { from { opacity: 0; transform: scale(.7) rotate(-4deg); } to { opacity: 1; transform: scale(1) rotate(0deg); } }
   @keyframes neonPulse {
     from { box-shadow: 0 0 25px #ff00cc, 0 0 60px rgba(0,240,255,.45), 0 25px 70px rgba(0,0,0,.6); }
-    to   { box-shadow: 0 0 45px #ffe600, 0 0 95px rgba(255,0,200,.7), 0 25px 70px rgba(0,0,0,.6); }
+    to { box-shadow: 0 0 45px #ffe600, 0 0 95px rgba(255,0,200,.7), 0 25px 70px rgba(0,0,0,.6); }
   }
 
   .crown {
-    position: absolute;
-    top: -42px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 64px;
-    animation: crownBounce 1.4s ease-in-out infinite;
+    position: absolute; top: -42px; left: 50%; transform: translateX(-50%);
+    font-size: 64px; animation: crownBounce 1.4s ease-in-out infinite;
     filter: drop-shadow(0 0 16px #ffe600);
   }
   @keyframes crownBounce {
     0%,100% { transform: translateX(-50%) translateY(0) rotate(-8deg); }
-    50%     { transform: translateX(-50%) translateY(-12px) rotate(8deg); }
+    50% { transform: translateX(-50%) translateY(-12px) rotate(8deg); }
   }
 
   .cake {
-    font-size: 70px;
-    display: inline-block;
-    margin-top: 8px;
+    font-size: 70px; display: inline-block; margin-top: 8px;
     animation: cakeDance 1s ease-in-out infinite alternate;
     filter: drop-shadow(0 0 20px #ff00cc);
   }
-  @keyframes cakeDance {
-    from { transform: rotate(-8deg) scale(1); }
-    to   { transform: rotate(8deg) scale(1.12); }
-  }
+  @keyframes cakeDance { from { transform: rotate(-8deg) scale(1); } to { transform: rotate(8deg) scale(1.12); } }
 
   h1 {
     font-family: 'Impact', 'Arial Black', sans-serif;
-    font-size: clamp(2rem, 7vw, 3.2rem);
-    margin: 10px 0 6px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: #fff;
-    text-shadow:
-      0 0 10px #ff00cc,
-      0 0 25px #ff00cc,
-      0 0 45px #00f0ff,
-      4px 4px 0 #7b2ff7;
+    font-size: clamp(2rem, 7vw, 3.2rem); margin: 10px 0 6px;
+    letter-spacing: 2px; text-transform: uppercase; color: #fff;
+    text-shadow: 0 0 10px #ff00cc, 0 0 25px #ff00cc, 0 0 45px #00f0ff, 4px 4px 0 #7b2ff7;
     animation: titleJiggle 2.5s ease-in-out infinite;
   }
-  @keyframes titleJiggle {
-    0%,100% { transform: rotate(-1deg) scale(1); }
-    50%     { transform: rotate(1deg) scale(1.04); }
-  }
+  @keyframes titleJiggle { 0%,100% { transform: rotate(-1deg) scale(1); } 50% { transform: rotate(1deg) scale(1.04); } }
 
   .subtitle {
-    display: inline-block;
-    font-size: .95rem;
-    font-weight: 900;
-    letter-spacing: 2px;
-    color: #120022;
+    display: inline-block; font-size: .95rem; font-weight: 900;
+    letter-spacing: 2px; color: #120022;
     background: linear-gradient(90deg, #ffe600, #ff00cc, #00f0ff);
-    padding: 6px 18px;
-    border-radius: 40px;
-    text-transform: uppercase;
-    margin-bottom: 18px;
-    box-shadow: 0 0 18px #ffe600;
+    padding: 6px 18px; border-radius: 40px; text-transform: uppercase;
+    margin-bottom: 18px; box-shadow: 0 0 18px #ffe600;
     animation: subGlow 1.6s ease-in-out infinite alternate;
   }
-  @keyframes subGlow {
-    from { transform: scale(1); }
-    to   { transform: scale(1.07); }
-  }
+  @keyframes subGlow { from { transform: scale(1); } to { transform: scale(1.07); } }
 
-  /* ====== GALERÍA DE FOTOS ====== */
-  .galeria {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin: 12px 0 18px;
+  /* ====== FOTO ÚNICA ====== */
+  .foto-wrap {
+    position: relative;
+    width: 190px;
+    height: 190px;
+    margin: 10px auto 18px;
+    border-radius: 50%;
+    padding: 5px;
+    background: conic-gradient(#ffe600, #ff00cc, #00f0ff, #7b2ff7, #ffe600);
+    animation: girarMarco 4s linear infinite;
+    box-shadow: 0 0 30px #ff00cc, 0 0 60px rgba(0,240,255,.55);
   }
-  .galeria img {
+  @keyframes girarMarco { to { filter: hue-rotate(360deg); } }
+  .foto-wrap img {
     width: 100%;
-    aspect-ratio: 1/1;
+    height: 100%;
     object-fit: cover;
-    border-radius: 14px;
-    border: 2px solid #ffe600;
-    box-shadow: 0 0 14px #ff00cc;
+    border-radius: 50%;
+    border: 4px solid #120022;
+    display: block;
   }
-  .galeria img:empty, .galeria img[src=""] { display: none; }
-
-  .foto-upload {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-bottom: 14px;
-    flex-wrap: wrap;
-  }
-  .upload-btn {
-    background: linear-gradient(90deg, #ff00cc, #7b2ff7);
-    color: #fff;
-    font-weight: 800;
-    font-size: .85rem;
-    padding: 10px 18px;
-    border-radius: 30px;
-    cursor: pointer;
-    border: none;
-    box-shadow: 0 0 15px #ff00cc;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
-  .upload-btn input { display: none; }
 
   .message {
-    font-size: 1.05rem;
-    line-height: 1.75;
-    color: #fff;
-    text-shadow: 0 2px 8px rgba(0,0,0,.5);
-    margin: 10px 0 18px;
-    font-weight: 600;
+    font-size: 1.05rem; line-height: 1.75; color: #fff;
+    text-shadow: 0 2px 8px rgba(0,0,0,.5); margin: 10px 0 18px; font-weight: 600;
   }
-  .message strong {
-    color: #ffe600;
-    text-shadow: 0 0 12px #ffe600;
-  }
+  .message strong { color: #ffe600; text-shadow: 0 0 12px #ffe600; }
 
   .cupon {
-    margin: 16px auto 20px;
-    padding: 18px 16px;
-    border-radius: 18px;
+    margin: 16px auto 20px; padding: 18px 16px; border-radius: 18px;
     background: linear-gradient(135deg, #fffbe6, #ffe9a8);
     border: 3px dashed #ff00cc;
     box-shadow: 0 0 25px #ffe600, inset 0 0 18px rgba(255, 0, 204, .15);
-    color: #4a1560;
-    position: relative;
+    color: #4a1560; position: relative;
     animation: cuponPulse 2s ease-in-out infinite alternate;
   }
-  @keyframes cuponPulse {
-    from { transform: scale(1) rotate(-.5deg); }
-    to   { transform: scale(1.03) rotate(.5deg); }
-  }
+  @keyframes cuponPulse { from { transform: scale(1) rotate(-.5deg); } to { transform: scale(1.03) rotate(.5deg); } }
   .cupon::before, .cupon::after {
-    content: "✂️";
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 20px;
-    opacity: .7;
+    content: "✂️"; position: absolute; top: 50%;
+    transform: translateY(-50%); font-size: 20px; opacity: .7;
   }
-  .cupon::before { left: -10px; }
-  .cupon::after { right: -10px; }
+  .cupon::before { left: -10px; } .cupon::after { right: -10px; }
 
   .cupon-title {
-    font-size: 1.05rem;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: #d6008f;
-    margin-bottom: 6px;
+    font-size: 1.05rem; font-weight: 900; text-transform: uppercase;
+    letter-spacing: 1px; color: #d6008f; margin-bottom: 6px;
   }
-  .cupon-text {
-    font-size: .98rem;
-    font-weight: 700;
-    line-height: 1.5;
-    color: #3a0f4f;
-  }
-  .cupon-text em {
-    color: #d6008f;
-    font-style: normal;
-    font-weight: 900;
-  }
+  .cupon-text { font-size: .98rem; font-weight: 700; line-height: 1.5; color: #3a0f4f; }
+  .cupon-text em { color: #d6008f; font-style: normal; font-weight: 900; }
   .cupon-code {
-    margin-top: 10px;
-    display: inline-block;
-    padding: 6px 16px;
-    border-radius: 10px;
-    background: #120022;
-    color: #ffe600;
-    font-family: monospace;
-    font-size: .95rem;
-    letter-spacing: 2px;
+    margin-top: 10px; display: inline-block; padding: 6px 16px;
+    border-radius: 10px; background: #120022; color: #ffe600;
+    font-family: monospace; font-size: .95rem; letter-spacing: 2px;
     box-shadow: 0 0 12px #ff00cc;
   }
 
   .btn {
-    display: inline-block;
-    padding: 15px 30px;
-    border: none;
-    border-radius: 50px;
-    font-size: 1rem;
-    font-weight: 900;
-    color: #120022;
-    cursor: pointer;
+    display: inline-block; padding: 15px 30px; border: none; border-radius: 50px;
+    font-size: 1rem; font-weight: 900; color: #120022; cursor: pointer;
     background: linear-gradient(90deg, #ffe600, #ff8a00, #ff00cc);
     background-size: 250% 100%;
     box-shadow: 0 0 25px #ff00cc, 0 10px 28px rgba(0,0,0,.45);
     transition: transform .15s, background-position .4s;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin: 6px 4px;
+    letter-spacing: 1px; text-transform: uppercase; margin: 6px 4px;
     animation: btnPulse 1.3s ease-in-out infinite alternate;
   }
-  @keyframes btnPulse {
-    from { transform: scale(1); }
-    to   { transform: scale(1.06); }
-  }
+  @keyframes btnPulse { from { transform: scale(1); } to { transform: scale(1.06); } }
   .btn:hover { background-position: 100% 50%; transform: scale(1.1) rotate(-1deg); }
   .btn:active { transform: scale(.95); }
 
   .btn-music {
     background: linear-gradient(90deg, #00f0ff, #7b2ff7, #00f0ff);
-    background-size: 250% 100%;
-    color: #fff;
+    background-size: 250% 100%; color: #fff;
     box-shadow: 0 0 25px #00f0ff, 0 10px 28px rgba(0,0,0,.45);
   }
 
-  .music-upload {
-    display: block;
-    margin: 10px auto 0;
-  }
-  .music-upload label {
-    display: inline-block;
-    background: rgba(0,0,0,.35);
-    color: #fff;
-    font-size: .82rem;
-    font-weight: 700;
-    padding: 10px 18px;
-    border-radius: 30px;
-    border: 2px dashed #00f0ff;
-    cursor: pointer;
-  }
-  .music-upload input { display: none; }
-
   .signature {
-    margin-top: 20px;
-    font-size: .95rem;
-    color: #ffe600;
-    font-weight: 700;
-    text-shadow: 0 0 10px #ff00cc;
-    font-style: italic;
+    margin-top: 20px; font-size: .95rem; color: #ffe600;
+    font-weight: 700; text-shadow: 0 0 10px #ff00cc; font-style: italic;
   }
 
   .balloon {
-    position: fixed;
-    bottom: -120px;
-    font-size: 40px;
-    z-index: 3;
-    pointer-events: none;
-    animation: balloonRise linear infinite;
+    position: fixed; bottom: -120px; font-size: 40px; z-index: 3;
+    pointer-events: none; animation: balloonRise linear infinite;
     filter: drop-shadow(0 0 10px rgba(255,255,255,.5));
   }
   @keyframes balloonRise {
-    0%   { transform: translateY(0) rotate(-6deg); opacity: 0; }
-    10%  { opacity: 1; }
-    50%  { transform: translateY(-55vh) rotate(8deg); }
+    0% { transform: translateY(0) rotate(-6deg); opacity: 0; }
+    10% { opacity: 1; }
+    50% { transform: translateY(-55vh) rotate(8deg); }
     100% { transform: translateY(-120vh) rotate(-8deg); opacity: 0; }
   }
 
   .confetti {
-    position: fixed;
-    top: -20px;
-    width: 10px;
-    height: 14px;
-    z-index: 4;
-    pointer-events: none;
-    animation: confettiFall linear infinite;
+    position: fixed; top: -20px; width: 10px; height: 14px;
+    z-index: 4; pointer-events: none; animation: confettiFall linear infinite;
   }
-  @keyframes confettiFall {
-    to { transform: translateY(115vh) rotate(900deg); }
-  }
+  @keyframes confettiFall { to { transform: translateY(115vh) rotate(900deg); } }
 </style>
 </head>
 <body>
@@ -374,14 +213,10 @@
     <h1>¡FABIOLA!</h1>
     <p class="subtitle">🔥 ¡Hoy es tu fiesta! 🎉</p>
 
-    <!-- FOTOS DE ELLA -->
-    <div class="foto-upload">
-      <label class="upload-btn">
-        📸 Poner fotos de Fabiola
-        <input type="file" id="fotoInput" accept="image/*" multiple>
-      </label>
+    <!-- FOTO ÚNICA: usa foto1.jpg (la que subiste al repo) -->
+    <div class="foto-wrap">
+      <img id="fotoFabiola" src="foto1.jpg" alt="Fabiola">
     </div>
-    <div class="galeria" id="galeria"></div>
 
     <p class="message">
       ¡Feliz cumpleaños, mejor amiga! 🥳<br>
@@ -402,44 +237,38 @@
     <button class="btn" onclick="celebrate()">🎉 ¡Que empiece la fiesta!</button>
     <button class="btn btn-music" id="musicBtn" onclick="toggleMusic()">🎵 Música</button>
 
-    <!-- SUBIR TU MÚSICA -->
-    <div class="music-upload">
-      <label>
-        🎧 Poner mi música (MP3)
-        <input type="file" id="musicFile" accept="audio/*">
-      </label>
-    </div>
-
     <p class="signature">— ¡Con cariño, tu mejor amigo/a! 💌</p>
   </div>
 
-  <audio id="userMusic" loop></audio>
+  <!-- MÚSICA REAL DEL REPO -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
 
 <script>
-  /* ================= TU MÚSICA (ARCHIVO) ================= */
-  const userMusic = document.getElementById('userMusic');
-  const musicFile = document.getElementById('musicFile');
-  let customMusicReady = false;
+  /* ================= FOTO ================= */
+  const fotoFabiola = document.getElementById('fotoFabiola');
+  fotoFabiola.onerror = () => {
+    fotoFabiola.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="400" height="400">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff00cc"/>
+            <stop offset="100%" stop-color="#00f0ff"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="400" fill="url(#g)"/>
+        <text x="50%" y="50%" font-size="120" text-anchor="middle" dominant-baseline="middle">🎉</text>
+      </svg>
+    `);
+  };
 
-  musicFile.addEventListener('change', (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const url = URL.createObjectURL(file);
-    userMusic.src = url;
-    userMusic.load();
-    customMusicReady = true;
-    // Intentar reproducir al instante
-    userMusic.play().then(() => {
-      playing = true;
-      musicBtn.textContent = '⏸️ Pausar música';
-    }).catch(() => {});
-  });
-
-  /* ================= MÚSICA SINTETIZADA DE FALLBACK ================= */
-  let audioCtx = null;
+  /* ================= MÚSICA ================= */
+  const music = document.getElementById('bgMusic');
+  const musicBtn = document.getElementById('musicBtn');
   let playing = false;
   let loopTimer = null;
-  const musicBtn = document.getElementById('musicBtn');
+  let audioCtx = null;
 
   const melody = [
     [392,0.3],[392,0.15],[440,0.4],[392,0.4],[523,0.4],[494,0.7],
@@ -457,82 +286,42 @@
     ensureAudio();
     let t = audioCtx.currentTime + 0.1;
     const totalDur = melody.reduce((s, [,d]) => s + d, 0);
-
     melody.forEach(([freq, dur]) => {
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'square';
-      osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0, t);
-      gain.gain.linearRampToValueAtTime(0.15, t + 0.02);
+      const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
+      osc.type = 'square'; osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(0.15, t + 0.02);
       gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(t);
-      osc.stop(t + dur);
-
-      const osc2 = audioCtx.createOscillator();
-      const gain2 = audioCtx.createGain();
-      osc2.type = 'triangle';
-      osc2.frequency.value = freq * 2;
-      gain2.gain.setValueAtTime(0, t);
-      gain2.gain.linearRampToValueAtTime(0.07, t + 0.02);
-      gain2.gain.exponentialRampToValueAtTime(0.001, t + dur);
-      osc2.connect(gain2);
-      gain2.connect(audioCtx.destination);
-      osc2.start(t);
-      osc2.stop(t + dur);
-
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(t); osc.stop(t + dur);
       t += dur;
     });
-
     loopTimer = setTimeout(() => { if (playing) scheduleMelody(); }, (totalDur + 0.9) * 1000);
   }
 
   function startMusic() {
-    if (customMusicReady) {
-      userMusic.play().then(() => {
-        playing = true;
-        musicBtn.textContent = '⏸️ Pausar música';
-      }).catch(() => {});
-      return;
-    }
-    ensureAudio();
-    if (!playing) {
+    music.play().then(() => {
       playing = true;
       musicBtn.textContent = '⏸️ Pausar música';
-      scheduleMelody();
-    }
-  }
-
-  function stopMusic() {
-    playing = false;
-    musicBtn.textContent = '🎵 Música';
-    if (loopTimer) clearTimeout(loopTimer);
-    if (audioCtx) audioCtx.suspend();
-    if (customMusicReady) userMusic.pause();
+    }).catch(() => {
+      ensureAudio();
+      if (!playing) { playing = true; musicBtn.textContent = '⏸️ Pausar música'; scheduleMelody(); }
+    });
   }
 
   function toggleMusic() {
-    if (customMusicReady) {
-      if (userMusic.paused) {
-        userMusic.play();
-        playing = true;
-        musicBtn.textContent = '⏸️ Pausar música';
-      } else {
-        userMusic.pause();
-        playing = false;
-        musicBtn.textContent = '🎵 Música';
-      }
-      return;
+    if (!playing) {
+      startMusic();
+    } else {
+      playing = false;
+      musicBtn.textContent = '🎵 Música';
+      music.pause();
+      if (loopTimer) clearTimeout(loopTimer);
+      if (audioCtx) audioCtx.suspend();
     }
-    ensureAudio();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    if (!playing) startMusic(); else stopMusic();
   }
 
   function unlock() {
-    if (!customMusicReady) startMusic();
+    if (!playing) startMusic();
     document.removeEventListener('pointerdown', unlock);
     document.removeEventListener('touchstart', unlock);
     document.removeEventListener('click', unlock);
@@ -541,33 +330,12 @@
   document.addEventListener('touchstart', unlock);
   document.addEventListener('click', unlock);
 
-  /* ================= GALERÍA DE FOTOS ================= */
-  const fotoInput = document.getElementById('fotoInput');
-  const galeria = document.getElementById('galeria');
-
-  fotoInput.addEventListener('change', (e) => {
-    const files = Array.from(e.target.files).slice(0, 6);
-    files.forEach(file => {
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = document.createElement('img');
-        img.src = ev.target.result;
-        galeria.appendChild(img);
-      };
-      reader.readAsDataURL(file);
-    });
-  });
-
-  /* ================= FUEGOS ARTIFICIALES ================= */
+  /* ================= FUEGOS ================= */
   const canvas = document.getElementById('fireworks');
   const ctx = canvas.getContext('2d');
   let W, H;
-  function resize() {
-    W = canvas.width = window.innerWidth;
-    H = canvas.height = window.innerHeight;
-  }
-  resize();
-  window.addEventListener('resize', resize);
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  resize(); window.addEventListener('resize', resize);
 
   const particles = [];
   const fireColors = ['#ffe600','#ff00cc','#00f0ff','#ff8a00','#7b2ff7','#39ff14','#ff2e63'];
@@ -578,38 +346,20 @@
     for (let i = 0; i < count; i++) {
       const ang = (Math.PI * 2 * i) / count + Math.random() * 0.25;
       const speed = 1.8 + Math.random() * 5.5;
-      particles.push({
-        x, y,
-        vx: Math.cos(ang) * speed,
-        vy: Math.sin(ang) * speed,
-        life: 1,
-        decay: 0.012 + Math.random() * 0.015,
-        color,
-        size: 1.8 + Math.random() * 2.5
-      });
+      particles.push({ x, y, vx: Math.cos(ang)*speed, vy: Math.sin(ang)*speed, life: 1,
+        decay: 0.012 + Math.random()*0.015, color, size: 1.8 + Math.random()*2.5 });
     }
   }
 
   function animateFireworks() {
     ctx.clearRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'lighter';
-
     for (let i = particles.length - 1; i >= 0; i--) {
       const p = particles[i];
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vy += 0.05;
-      p.vx *= 0.985;
-      p.vy *= 0.985;
-      p.life -= p.decay;
-
+      p.x += p.vx; p.y += p.vy; p.vy += 0.05; p.vx *= 0.985; p.vy *= 0.985; p.life -= p.decay;
       if (p.life <= 0) { particles.splice(i, 1); continue; }
-
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
-      ctx.fillStyle = p.color;
-      ctx.globalAlpha = Math.max(p.life, 0);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+      ctx.fillStyle = p.color; ctx.globalAlpha = Math.max(p.life, 0); ctx.fill();
     }
     ctx.globalAlpha = 1;
     requestAnimationFrame(animateFireworks);
@@ -653,28 +403,19 @@
   /* ================= CELEBRACIÓN ================= */
   function celebrate() {
     startMusic();
-
     for (let i = 0; i < 6; i++) {
-      setTimeout(() => {
-        burst(W * (0.15 + Math.random() * 0.7), H * (0.15 + Math.random() * 0.45));
-      }, i * 150);
+      setTimeout(() => burst(W * (0.15 + Math.random() * 0.7), H * (0.15 + Math.random() * 0.45)), i * 150);
     }
-
     const emojis = ['🎉','🎊','💖','✨','🎂','🎈','🌟','🥳','🔥','🍾'];
     for (let i = 0; i < 80; i++) {
       const p = document.createElement('div');
       p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-      p.style.position = 'fixed';
-      p.style.left = '50%';
-      p.style.top = '50%';
+      p.style.position = 'fixed'; p.style.left = '50%'; p.style.top = '50%';
       p.style.fontSize = (16 + Math.random() * 22) + 'px';
-      p.style.pointerEvents = 'none';
-      p.style.zIndex = 9999;
+      p.style.pointerEvents = 'none'; p.style.zIndex = 9999;
       p.style.transition = 'transform 1.5s cubic-bezier(.2,.8,.3,1), opacity 1.5s';
       document.body.appendChild(p);
-
-      const angle = Math.random() * Math.PI * 2;
-      const dist = 150 + Math.random() * 360;
+      const angle = Math.random() * Math.PI * 2, dist = 150 + Math.random() * 360;
       requestAnimationFrame(() => {
         p.style.transform = `translate(${Math.cos(angle)*dist}px, ${Math.sin(angle)*dist}px) rotate(${Math.random()*720}deg)`;
         p.style.opacity = '0';
