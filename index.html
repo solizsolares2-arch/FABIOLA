@@ -19,7 +19,6 @@
     background: #120022; padding: 70px 15px 60px; position: relative;
   }
 
-  /* Fondo discoteca */
   .disco-bg {
     position: fixed; inset: -50%;
     background:
@@ -48,12 +47,11 @@
 
   #fireworks { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
 
-  /* ===== PANTALLA DEL REGALO CERRADO ===== */
+  /* ===== PANTALLA DEL REGALO ===== */
   .gift-screen {
     position: relative; z-index: 6;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center;
-    min-height: 70vh;
+    text-align: center; min-height: 70vh;
     animation: cardIn 1s cubic-bezier(.2,.9,.3,1.3) both;
   }
 
@@ -73,9 +71,7 @@
   }
 
   .gift-box {
-    font-size: 150px;
-    cursor: pointer;
-    user-select: none;
+    font-size: 150px; cursor: pointer; user-select: none;
     -webkit-tap-highlight-color: transparent;
     animation: giftBounce 1.3s ease-in-out infinite;
     filter: drop-shadow(0 0 30px #ff00cc) drop-shadow(0 0 60px rgba(0,240,255,.6));
@@ -89,8 +85,7 @@
   }
 
   .gift-hint {
-    margin-top: 20px;
-    font-size: .95rem; font-weight: 800; color: #fff;
+    margin-top: 20px; font-size: .95rem; font-weight: 800; color: #fff;
     background: linear-gradient(90deg, #ff00cc, #7b2ff7, #00f0ff);
     padding: 10px 22px; border-radius: 40px;
     box-shadow: 0 0 20px #ff00cc;
@@ -98,7 +93,7 @@
   }
   @keyframes subGlow { from { transform: scale(1); } to { transform: scale(1.07); } }
 
-  /* ===== TARJETA (OCULTA AL INICIO) ===== */
+  /* ===== TARJETA ===== */
   .card {
     position: relative; z-index: 5; max-width: 600px; width: 100%;
     padding: 55px 25px 40px; border-radius: 34px;
@@ -106,8 +101,7 @@
     backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
     border: 3px solid #ffe600;
     box-shadow: 0 0 30px #ff00cc, 0 0 70px rgba(0,240,255,.55), 0 25px 70px rgba(0,0,0,.6);
-    text-align: center;
-    display: none;
+    text-align: center; display: none;
     animation: cardIn 1s cubic-bezier(.2,.9,.3,1.3) both, neonPulse 2s ease-in-out infinite alternate;
   }
   .card.open { display: block; }
@@ -152,10 +146,8 @@
   }
 
   .foto-wrap {
-    position: relative;
-    width: 190px; height: 190px;
-    margin: 10px auto 18px;
-    border-radius: 50%; padding: 5px;
+    position: relative; width: 190px; height: 190px;
+    margin: 10px auto 18px; border-radius: 50%; padding: 5px;
     background: conic-gradient(#ffe600, #ff00cc, #00f0ff, #7b2ff7, #ffe600);
     animation: girarMarco 4s linear infinite;
     box-shadow: 0 0 30px #ff00cc, 0 0 60px rgba(0,240,255,.55);
@@ -167,10 +159,17 @@
   }
 
   .message {
-    font-size: 1.05rem; line-height: 1.75; color: #fff;
+    font-size: 1.02rem; line-height: 1.8; color: #fff;
     text-shadow: 0 2px 8px rgba(0,0,0,.5); margin: 10px 0 18px; font-weight: 600;
+    text-align: left; padding: 0 6px;
   }
+  .message p { margin-bottom: 14px; }
   .message strong { color: #ffe600; text-shadow: 0 0 12px #ffe600; }
+  .message .highlight {
+    display: block; text-align: center; font-size: 1.15rem;
+    color: #ffe600; font-weight: 900; margin: 16px 0;
+    text-shadow: 0 0 12px #ffe600;
+  }
 
   .cupon {
     margin: 16px auto 20px; padding: 18px 16px; border-radius: 18px;
@@ -193,26 +192,6 @@
   }
   .cupon-text { font-size: .98rem; font-weight: 700; line-height: 1.5; color: #3a0f4f; }
   .cupon-text em { color: #d6008f; font-style: normal; font-weight: 900; }
-
-  .btn {
-    display: inline-block; padding: 15px 30px; border: none; border-radius: 50px;
-    font-size: 1rem; font-weight: 900; color: #120022; cursor: pointer;
-    background: linear-gradient(90deg, #ffe600, #ff8a00, #ff00cc);
-    background-size: 250% 100%;
-    box-shadow: 0 0 25px #ff00cc, 0 10px 28px rgba(0,0,0,.45);
-    transition: transform .15s, background-position .4s;
-    letter-spacing: 1px; text-transform: uppercase; margin: 6px 4px;
-    animation: btnPulse 1.3s ease-in-out infinite alternate;
-  }
-  @keyframes btnPulse { from { transform: scale(1); } to { transform: scale(1.06); } }
-  .btn:hover { background-position: 100% 50%; transform: scale(1.1) rotate(-1deg); }
-  .btn:active { transform: scale(.95); }
-
-  .btn-music {
-    background: linear-gradient(90deg, #00f0ff, #7b2ff7, #00f0ff);
-    background-size: 250% 100%; color: #fff;
-    box-shadow: 0 0 25px #00f0ff, 0 10px 28px rgba(0,0,0,.45);
-  }
 
   .signature {
     margin-top: 20px; font-size: .95rem; color: #ffe600;
@@ -246,7 +225,7 @@
   <div class="rayo r3"></div>
   <canvas id="fireworks"></canvas>
 
-  <!-- PANTALLA DEL REGALO -->
+  <!-- REGALO -->
   <div class="gift-screen" id="giftScreen">
     <div class="gift-title">¡Fabiola!</div>
     <div class="gift-sub">Tienes un regalo esperándote 🎁</div>
@@ -254,7 +233,7 @@
     <div class="gift-hint">👆 Toca el regalo para abrirlo</div>
   </div>
 
-  <!-- TARJETA QUE SE ABRE -->
+  <!-- TARJETA -->
   <div class="card" id="card">
     <div class="crown">👑</div>
     <div class="cake">🎂</div>
@@ -265,13 +244,59 @@
       <img id="fotoFabiola" src="foto1.jpg" alt="Fabiola">
     </div>
 
-    <p class="message">
-      ¡Feliz cumpleaños, mejor amiga! 🥳<br>
-      Espero que la estés pasando increíble en tu cumpleaños,
-      porque <strong>la fiesta sigue</strong> 🎊<br>
-      Gracias por ser <strong>la mejor amiga del mundo</strong> y estar siempre en las buenas y en las malas.<br>
-      <strong>Eres lo más especial, amiga</strong> 💖
-    </p>
+    <div class="message">
+      <p>¡Feliz cumpleaños, mi mejor amiga! 🥳💖</p>
+
+      <p>
+        Hoy es un día muy especial, porque celebramos a una persona maravillosa
+        que merece todo lo bonito del mundo. Espero que la estés pasando increíble
+        en tu cumpleaños, <strong>porque la fiesta sigue</strong> 🎊
+      </p>
+
+      <p>
+        Quiero que sepas que eres una de las personas más admirables que conozco.
+        Tienes un corazón enorme, una sonrisa que ilumina todo lo que toca y una
+        forma de querer a los demás que es pura magia. ✨
+      </p>
+
+      <span class="highlight">Eres valiente, fuerte e imparable 💪🔥</span>
+
+      <p>
+        Admiro muchísimo lo <strong>fuerte</strong> que eres en todo lo que haces.
+        No importa qué tan difícil sea el camino, siempre sacas fuerzas de donde
+        otros no las tendrían y sigues adelante con esa valentía que te caracteriza.
+        Eres capaz de todo lo que te propongas, y eso es algo que muy poca gente
+        tiene: <strong>guerrera, decidida y con un corazón de oro</strong>. 🌟
+      </p>
+
+      <p>
+        Y qué decir de lo increíble que eres con tu <strong>hijito</strong> 💙.
+        Ver el amor tan grande que le das, la paciencia, el cuidado y la entrega
+        que le brindas cada día me llena de admiración. Eres una mamá
+        <strong>valiente, dedicada y ejemplar</strong>, y tu peque tiene la mejor
+        guía del mundo al tenerte a su lado. Eres su héroe sin capa, su fuerza
+        y su hogar. 🏡💕
+      </p>
+
+      <p>
+        Gracias por ser mi mejor amiga, por estar en las buenas y en las malas,
+        por tus consejos, tus risas y tu forma tan bonita de querer. No sé qué
+        haría sin ti, y no exagero cuando digo que <strong>eres lo más especial,
+        amiga</strong>. 💖
+      </p>
+
+      <p>
+        Deseo de todo corazón que este nuevo año de vida te traiga alegría,
+        salud, éxitos, paz y que sigas brillando como siempre. Que cumplas cada
+        sueño que tienes para ti y para tu hijito. Que nunca te falte nada y
+        que la vida te devuelva tanto amor como el que tú das. 🌈🎈
+      </p>
+
+      <p>
+        <strong>¡Feliz cumpleaños, Fabiola! Que siga la fiesta y la celebración,
+        porque hay mucho que celebrar! 🥂🎉🎂</strong>
+      </p>
+    </div>
 
     <div class="cupon">
       <div class="cupon-title">🎟️ Cupón de Regalo</div>
@@ -280,9 +305,6 @@
         ¡Tú eliges el plan! 🌃✨
       </div>
     </div>
-
-    <button class="btn" onclick="celebrate()">🎉 ¡Que empiece la fiesta!</button>
-    <button class="btn btn-music" id="musicBtn" onclick="toggleMusic()">🎵 Música</button>
 
     <p class="signature">— ¡Con cariño, tu mejor amigo/a! 💌</p>
   </div>
@@ -311,41 +333,21 @@
 
   /* ================= MÚSICA ================= */
   const music = document.getElementById('bgMusic');
-  const musicBtn = document.getElementById('musicBtn');
-  let playing = false;
 
   function startMusic() {
-    music.play().then(() => {
-      playing = true;
-      musicBtn.textContent = '⏸️ Pausar música';
-    }).catch(() => {
-      // Si el navegador bloquea, no pasa nada: se abrirá al tocar el regalo
-    });
-  }
-
-  function toggleMusic() {
-    if (!playing) {
-      startMusic();
-    } else {
-      playing = false;
-      musicBtn.textContent = '🎵 Música';
-      music.pause();
-    }
+    music.play().catch(() => {});
   }
 
   /* ================= ABRIR REGALO ================= */
   function openGift() {
-    // 1. Sonar la música
     startMusic();
 
-    // 2. Fuegos artificiales
     for (let i = 0; i < 8; i++) {
       setTimeout(() => {
         burst(W * (0.15 + Math.random() * 0.7), H * (0.15 + Math.random() * 0.45));
       }, i * 150);
     }
 
-    // 3. Explosión de emojis
     const emojis = ['🎉','🎊','💖','✨','🎂','🎈','🌟','🥳','🔥','🍾','🎁'];
     for (let i = 0; i < 90; i++) {
       const p = document.createElement('div');
@@ -364,7 +366,6 @@
       setTimeout(() => p.remove(), 1600);
     }
 
-    // 4. Ocultar regalo y mostrar tarjeta
     document.getElementById('giftScreen').style.display = 'none';
     document.getElementById('card').classList.add('open');
   }
@@ -437,30 +438,6 @@
     c.style.animationDelay = (Math.random() * 6) + 's';
     c.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
     document.body.appendChild(c);
-  }
-
-  /* ================= CELEBRACIÓN (botón) ================= */
-  function celebrate() {
-    startMusic();
-    for (let i = 0; i < 6; i++) {
-      setTimeout(() => burst(W * (0.15 + Math.random() * 0.7), H * (0.15 + Math.random() * 0.45)), i * 150);
-    }
-    const emojis = ['🎉','🎊','💖','✨','🎂','🎈','🌟','🥳','🔥','🍾'];
-    for (let i = 0; i < 80; i++) {
-      const p = document.createElement('div');
-      p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-      p.style.position = 'fixed'; p.style.left = '50%'; p.style.top = '50%';
-      p.style.fontSize = (16 + Math.random() * 22) + 'px';
-      p.style.pointerEvents = 'none'; p.style.zIndex = 9999;
-      p.style.transition = 'transform 1.5s cubic-bezier(.2,.8,.3,1), opacity 1.5s';
-      document.body.appendChild(p);
-      const angle = Math.random() * Math.PI * 2, dist = 150 + Math.random() * 360;
-      requestAnimationFrame(() => {
-        p.style.transform = `translate(${Math.cos(angle)*dist}px, ${Math.sin(angle)*dist}px) rotate(${Math.random()*720}deg)`;
-        p.style.opacity = '0';
-      });
-      setTimeout(() => p.remove(), 1600);
-    }
   }
 </script>
 </body>
